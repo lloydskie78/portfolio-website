@@ -1,95 +1,105 @@
 @import "tailwindcss";
+@config "../../tailwind.config.ts";
 
-@theme {
-  --font-inter: 'Inter', sans-serif;
-  --font-poppins: 'Poppins', sans-serif;
-  
-  --color-primary: #3b82f6;
-  --color-secondary: #8b5cf6;
+@custom-variant dark (&:where(.dark, .dark *));
+
+@font-face {
+  font-family: 'Geist Pixel';
+  src: url('https://cdn.jsdelivr.net/gh/vercel/geist-pixel-font@main/fonts/webfonts/GeistPixel-Square.woff2') format('woff2');
+  font-display: swap;
+}
+
+:root {
+  --font-pixel: 'Geist Pixel';
+
+  --ink: #111111;
+  --paper: #ffffff;
+  --muted: #6b7280;
+  --subtle: #9ca3af;
+  --border-color: #e5e7eb;
+}
+
+.dark {
+  --ink: #ededed;
+  --paper: #0a0a0a;
+  --muted: #9ca3af;
+  --subtle: #6b7280;
+  --border-color: #27272a;
 }
 
 html {
   scroll-behavior: smooth;
 }
 
+body {
+  background-color: var(--paper);
+}
+
 @layer components {
-  .gradient-text {
-    background: linear-gradient(to right, #3b82f6, #8b5cf6, #3b82f6);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+  /* Dotted grid decorative background accent */
+  .dot-grid {
+    background-image: radial-gradient(var(--border-color) 1px, transparent 1px);
+    background-size: 14px 14px;
   }
-  
-  .gradient-bg {
-    background: linear-gradient(to bottom right, #eff6ff, #ffffff, #faf5ff);
+
+  /* "0N — title" numbered section label */
+  .section-num {
+    font-family: var(--font-geist-mono), monospace;
+    font-size: 0.8125rem;
+    letter-spacing: 0.02em;
+    color: var(--muted);
   }
-  
-  .dark .gradient-bg {
-    background: linear-gradient(to bottom right, #111827, #1f2937, #111827);
-  }
-  
-  .card-hover {
-    transition: all 0.3s ease;
-  }
-  
-  .card-hover:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 25px 50px -12px rgba(59, 130, 246, 0.1);
-  }
-  
-  .dark .card-hover:hover {
-    box-shadow: 0 25px 50px -12px rgba(59, 130, 246, 0.2);
-  }
-  
-  .btn-primary {
-    background: linear-gradient(to right, #3b82f6, #8b5cf6);
-    color: white;
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1.25rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0.375rem;
     font-weight: 500;
-    padding: 0.75rem 1.5rem;
+    color: var(--ink);
+    background-color: var(--paper);
+    transition: all 0.2s ease;
+  }
+
+  .btn:hover {
+    border-color: var(--ink);
+  }
+
+  .btn-solid {
+    background-color: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+
+  .btn-solid:hover {
+    opacity: 0.85;
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.625rem;
+    font-family: var(--font-geist-mono), monospace;
+    font-size: 0.75rem;
+    color: var(--muted);
+    border: 1px solid var(--border-color);
+    border-radius: 9999px;
+  }
+
+  .card {
+    border: 1px solid var(--border-color);
     border-radius: 0.5rem;
-    transition: all 0.3s ease;
+    background-color: var(--paper);
+    transition: border-color 0.2s ease;
   }
-  
-  .btn-primary:hover {
-    background: linear-gradient(to right, #2563eb, #7c3aed);
-    box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.25);
+
+  .card:hover {
+    border-color: var(--subtle);
   }
-  
-  .btn-secondary {
-    border: 1px solid #d1d5db;
-    color: #374151;
-    font-weight: 500;
-    padding: 0.75rem 1.5rem;
-    border-radius: 0.5rem;
-    transition: all 0.3s ease;
-  }
-  
-  .btn-secondary:hover {
-    border-color: #3b82f6;
-    color: #3b82f6;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-  }
-  
-  .dark .btn-secondary {
-    border-color: #4b5563;
-    color: #d1d5db;
-  }
-  
-  .dark .btn-secondary:hover {
-    border-color: #60a5fa;
-    color: #60a5fa;
-  }
-  
-  .section-padding {
-    padding: 5rem 1.5rem;
-  }
-  
-  @media (min-width: 1024px) {
-    .section-padding {
-      padding: 5rem 3rem;
-    }
-  }
-  
+
   .container-width {
     max-width: 80rem;
     margin: 0 auto;

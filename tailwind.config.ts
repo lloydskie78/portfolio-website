@@ -1,20 +1,28 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
+  darkMode: "class",
   content: [
     "./src/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
     extend: {
       fontFamily: {
-        inter: ['var(--font-inter)', 'sans-serif'],
-        poppins: ['var(--font-poppins)', 'sans-serif'],
+        sans: ['var(--font-geist-sans)', 'sans-serif'],
+        mono: ['var(--font-geist-mono)', 'monospace'],
+        pixel: ['var(--font-pixel)', 'var(--font-geist-mono)', 'monospace'],
+      },
+      colors: {
+        ink: 'var(--ink)',
+        paper: 'var(--paper)',
+        muted: 'var(--muted)',
+        border: 'var(--border-color)',
+        subtle: 'var(--subtle)',
       },
       animation: {
         'fade-in': 'fadeIn 0.5s ease-in-out',
         'slide-up': 'slideUp 0.5s ease-out',
         'slide-down': 'slideDown 0.5s ease-out',
-        'bounce-slow': 'bounce 2s infinite',
       },
       keyframes: {
         fadeIn: {
@@ -38,4 +46,4 @@ const config: Config = {
   },
 };
 
-export default config; 
+export default config;
