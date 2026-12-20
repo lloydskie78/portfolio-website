@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
+import { profile } from '@/data/portfolio';
 
 type Day = { contributionCount: number; date: string };
 type Calendar = { totalContributions: number; weeks: { contributionDays: Day[] }[] };
@@ -14,7 +15,7 @@ function dotStyle(count: number) {
 }
 
 export default function GithubContributions() {
-  const [calendar, setCalendar] = useState<Calendar | null>(null);
+  const [calendar, setCalendar] = useState<Calendar | null>();
 
   useEffect(() => {
     fetch('/api/github-contributions')
@@ -24,16 +25,16 @@ export default function GithubContributions() {
   }, []);
 
   return (
-    <section className="page-section">
-      <div className="mb-6 flex items-baseline justify-between border-b border-border pb-3">
-        <h2 className="font-pixel text-lg">05 — github</h2>
-        <a href="https://github.com/lloydskie78" target="_blank" rel="noreferrer" className="section-num inline-flex items-center gap-1 hover:text-ink">
+    <div className="mt-6">
+      <div className="section-num flex flex-wrap items-center justify-between gap-2">
+        <span>{calendar ? `${calendar.totalContributions.toLocaleString()} contributions in the last year` : 'More on GitHub'}</span>
+        <a href={profile.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 hover:text-ink">
           @lloydskie78 <ArrowUpRight size={13} />
         </a>
       </div>
-
-      <a href="https://github.com/lloydskie78" target="_blank" rel="noreferrer" aria-label="View Lloyd Alcantara's GitHub profile" className="block overflow-x-auto py-3">
-        {calendar ? (
+      {calendar === undefined && <div className="github-skeleton mt-3" aria-label="Loading GitHub contributions" />}
+      {calendar && (
+        <a href={profile.github} target="_blank" rel="noreferrer" aria-label="View GitHub contributions" className="block overflow-x-auto py-3">
           <div className="flex min-w-max gap-[3px]" aria-label={`${calendar.totalContributions.toLocaleString()} GitHub contributions in the last year`}>
             {calendar.weeks.map((week, index) => (
               <div className="flex flex-col gap-[3px]" key={index}>
@@ -48,11 +49,8 @@ export default function GithubContributions() {
               </div>
             ))}
           </div>
-        ) : (
-          <div className="github-skeleton" aria-label="GitHub contribution graph loading" />
-        )}
-      </a>
-      <p className="section-num mt-2">{calendar ? `${calendar.totalContributions.toLocaleString()} contributions in the last year` : 'GitHub activity graph'}</p>
-    </section>
+        </a>
+      )}
+    </div>
   );
 }

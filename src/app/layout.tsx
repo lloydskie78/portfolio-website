@@ -1,16 +1,16 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "next-themes";
+import { profile } from "@/data/portfolio";
 import "./globals.css";
 
 const geistSans = Geist({ subsets: ["latin"], variable: "--font-geist-sans" });
 const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
 
 export const metadata: Metadata = {
-  title: "Lloyd Gene Alcantara | Software Developer Portfolio",
-  description: "Accomplished Full Stack Web Developer with expertise in Vue.js, React.js, PHP, and Python. Experienced in creating scalable web applications and AI-powered solutions.",
-  keywords: "software developer, full stack developer, Vue.js, React.js, PHP, Python, web development, Lloyd Alcantara",
-  authors: [{ name: "Lloyd Gene Alcantara" }],
+  title: `${profile.name} | ${profile.role}`,
+  description: "Full-stack software engineer in Davao City, Philippines. Explore Lloyd’s work in payroll, accounting and automation with Laravel, Python, React and TypeScript.",
+  authors: [{ name: profile.name }],
 };
 
 export const viewport: Viewport = {

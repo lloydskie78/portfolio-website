@@ -3,18 +3,10 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-@font-face {
-  font-family: 'Geist Pixel';
-  src: url('https://cdn.jsdelivr.net/gh/vercel/geist-pixel-font@main/fonts/webfonts/GeistPixel-Square.woff2') format('woff2');
-  font-display: swap;
-}
-
 :root {
-  --font-pixel: 'Geist Pixel';
-
   --ink: #111111;
   --paper: #ffffff;
-  --muted: #6b7280;
+  --muted: #565e6b;
   --subtle: #9ca3af;
   --border-color: #e5e7eb;
 }
@@ -160,7 +152,6 @@ body {
 
   .github-skeleton {
     height: 4.35rem;
-    min-width: 36rem;
     opacity: 0.35;
     background-image: radial-gradient(var(--ink) 2px, transparent 2.5px);
     background-size: 11px 11px;

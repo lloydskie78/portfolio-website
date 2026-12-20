@@ -10,7 +10,7 @@ const config: Config = {
       fontFamily: {
         sans: ['var(--font-geist-sans)', 'sans-serif'],
         mono: ['var(--font-geist-mono)', 'monospace'],
-        pixel: ['var(--font-pixel)', 'var(--font-geist-mono)', 'monospace'],
+        pixel: ['var(--font-geist-mono)', 'monospace'],
       },
       colors: {
         ink: 'var(--ink)',
