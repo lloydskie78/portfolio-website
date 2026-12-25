@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { handleCollect, type CollectDeps } from './collect';
 import { signToken } from './crypto';
 import type { NewEvent } from './types';
@@ -83,6 +83,7 @@ describe('handleCollect', () => {
   });
 
   it('replies 204 when insert throws', async () => {
+    vi.spyOn(console, 'error').mockImplementationOnce(() => {});
     const { status } = await run(view, {}, { insert: async () => { throw new Error('down'); } });
     expect(status).toBe(204);
   });
