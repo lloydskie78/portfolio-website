@@ -6,6 +6,7 @@ import Lists from './Lists';
 import Sources from './Sources';
 import Trend from './Trend';
 import VisitList from './VisitList';
+import WorldMap from './WorldMap';
 
 export type Show = 'interested' | 'all';
 const rangeLabel: Record<Range, string> = { '7': '7 days', '30': '30 days', '90': '90 days', '365': '12 months' };
@@ -69,6 +70,7 @@ export default function Dashboard({ rows, range, show, limit, now, capped }: {
             <Sources sources={summary.sources} />
           </div>
           <Trend perDay={summary.perDay} />
+          <WorldMap cities={summary.cities} countries={summary.countries} />
           <Lists summary={summary} />
         </>
       )}

@@ -97,3 +97,10 @@
   .an .an-steps > span + span::before { display: none; }
   .an .an-steps > span::after { flex: none; }
 }
+
+.an .an-geo { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 32px; }
+.an .an-geo > div > div + div { margin-top: 24px; }
+.an .an-map { display: block; width: 100%; height: auto; border-radius: 6px; background: var(--panel); }
+.an .an-map path { fill: var(--line); stroke: var(--bg); stroke-width: 0.5; }
+.an .an-map circle { fill: var(--ink); fill-opacity: 0.55; stroke: var(--ink); }
+@media (max-width: 700px) { .an .an-geo { grid-template-columns: minmax(0, 1fr); } }
