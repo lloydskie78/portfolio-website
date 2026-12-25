@@ -5,7 +5,7 @@ export type Status = 'resume' | 'contact' | 'project' | 'browsed';
 export interface Step { kind: 'arrived' | 'page' | 'resume' | 'contact' | 'project'; text: string; at: Date }
 export interface Visit {
   id: string; startedAt: Date; city: string | null; country: string | null; source: string;
-  status: Status; steps: Step[]; device: string; browser: string | null; os: string | null; campaign: string | null;
+  status: Status; steps: Step[]; device: string; browser: string | null; os: string | null; campaign: string | null; campaignName: string | null;
 }
 export type Range = '7' | '30' | '90' | '365';
 export type Count = { name: string; count: number };
@@ -55,11 +55,16 @@ function toStep(event: EventRow, isArrival: boolean): Step {
 function toVisit(events: EventRow[]): Visit {
   const ordered = [...events].sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime());
   const entry = ordered.find(e => e.type === 'pageview') ?? ordered[0];
+  // Two beacons can be stored out of order, so a click seconds before the first page view belongs after it.
+  if (entry.type === 'pageview' && entry.createdAt.getTime() - ordered[0].createdAt.getTime() <= 10_000) {
+    ordered.splice(ordered.indexOf(entry), 1);
+    ordered.unshift(entry);
+  }
   const steps = ordered.map(e => toStep(e, e === entry && e.type === 'pageview'));
   const has = (kind: Step['kind']) => steps.some(step => step.kind === kind);
   return {
     id: entry.visitorHash,
-    startedAt: ordered[0].createdAt,
+    startedAt: new Date(Math.min(...ordered.map(e => e.createdAt.getTime()))),
     city: entry.city,
     country: entry.country,
     source: sourceName(entry.referrerHost, entry.utmSource),
@@ -68,6 +73,7 @@ function toVisit(events: EventRow[]): Visit {
     device: entry.device,
     browser: entry.browser,
     os: entry.os,
+    campaignName: entry.utmCampaign ?? entry.utmSource,
     campaign: [entry.utmSource, entry.utmMedium, entry.utmCampaign].filter(Boolean).join(' / ') || null,
   };
 }
@@ -147,7 +153,7 @@ export function summarize(rows: EventRow[], range: Range, now: Date): Summary {
     cities: [...cities.values()].sort((a, b) => b.visits - a.visits),
     countries: count(visits.map(v => v.country)),
     pages: count(current.filter(row => row.type === 'pageview').map(row => pageName(row.path))),
-    campaigns: count([...byVisit.values()].map(row => row.utmCampaign ?? row.utmSource)),
+    campaigns: count(visits.map(v => v.campaignName)),
     devices: count(visits.map(v => v.device)),
     browsers: count(visits.map(v => v.browser)),
     systems: count(visits.map(v => v.os)),

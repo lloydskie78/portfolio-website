@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { isSignedIn } from '@/lib/analytics/auth';
-import { EVENT_LIMIT, getSql, hasEvents, loadEvents, prune } from '@/lib/analytics/db';
+import { dbProblem, EVENT_LIMIT, getSql, hasEvents, loadEvents, prune } from '@/lib/analytics/db';
 import { parseRange, rangeStart } from '@/lib/analytics/visits';
 import Dashboard from './Dashboard';
 import LoginForm from './LoginForm';
@@ -35,7 +35,7 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
     everRecorded = rows.length > 0 || (await hasEvents());
   } catch (error) {
     console.error('analytics load failed:', error instanceof Error ? error.message : error);
-    return <Message title="Can't reach the database."><p><Link href={`/analytics?range=${range}`} prefetch={false}>Try again</Link></p></Message>;
+    return <Message title={dbProblem(error)}><p><Link href={`/analytics?range=${range}`} prefetch={false}>Try again</Link></p></Message>;
   }
 
   if (!everRecorded) {

@@ -54,3 +54,7 @@ export async function prune() {
   await sql()`delete from events where created_at < now() - interval '12 months'`;
   await sql()`delete from login_attempts where created_at < now() - interval '1 day'`;
 }
+
+// 42P01 is Postgres for "no such table".
+export const dbProblem = (error: unknown) =>
+  (error as { code?: string } | null)?.code === '42P01' ? 'The database tables are missing. Run db/schema.sql.' : "Can't reach the database. Try again.";

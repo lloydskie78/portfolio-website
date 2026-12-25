@@ -2,7 +2,7 @@
 
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef } from 'react';
-import { classifyClick } from '@/lib/analytics/classify-click';
+import { classifyClick, opensLink } from '@/lib/analytics/classify-click';
 
 const isDashboard = (path: string) => path === '/analytics' || path.startsWith('/analytics/');
 
@@ -40,12 +40,13 @@ export default function Tracker() {
     const onClick = (event: MouseEvent) => {
       const link = (event.target as Element | null)?.closest?.('a');
       const current = window.location.pathname;
-      if (!link || isDashboard(current)) return;
+      if (!link || isDashboard(current) || !opensLink(event.type, event.button)) return;
       const click = classifyClick(link.href, window.location.origin);
       if (click) send({ ...click, path: current });
     };
-    document.addEventListener('click', onClick, true);
-    return () => document.removeEventListener('click', onClick, true);
+    const events = ['click', 'auxclick'] as const;
+    events.forEach(type => document.addEventListener(type, onClick, true));
+    return () => events.forEach(type => document.removeEventListener(type, onClick, true));
   }, []);
 
   return null;

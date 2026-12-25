@@ -3,7 +3,7 @@
 import { cookies, headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { signToken, visitorHash } from '@/lib/analytics/crypto';
-import { addFailedAttempt, failedAttempts, getSql } from '@/lib/analytics/db';
+import { addFailedAttempt, dbProblem, failedAttempts, getSql } from '@/lib/analytics/db';
 import { loginError, MAX_FAILURES } from '@/lib/analytics/login';
 import { OWNER_COOKIE, SESSION_COOKIE } from '@/lib/analytics/types';
 
@@ -18,7 +18,8 @@ export async function signIn(_previous: { error?: string }, form: FormData): Pro
   try {
     const request = await headers();
     const ip = request.get('x-forwarded-for')?.split(',')[0].trim() || 'local';
-    const hash = visitorHash(secret, ip, request.get('user-agent') ?? '', new Date());
+    // Keyed on the address alone: the browser name is the caller's to change.
+    const hash = visitorHash(secret, ip, 'sign-in', new Date());
     const failures = await failedAttempts(hash);
     const error = loginError(String(form.get('password') ?? ''), password, failures);
     if (error) {
@@ -27,7 +28,7 @@ export async function signIn(_previous: { error?: string }, form: FormData): Pro
     }
   } catch (error) {
     console.error('analytics sign-in failed:', error instanceof Error ? error.message : error);
-    return { error: "Can't reach the database. Try again." };
+    return { error: dbProblem(error) };
   }
 
   const jar = await cookies();

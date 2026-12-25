@@ -16,11 +16,11 @@ export default function Trend({ perDay }: { perDay: Summary['perDay'] }) {
         ))}
       </svg>
       <p className="an-axis"><span>{perDay[0]?.day}</span><span>{perDay.at(-1)?.day}</span></p>
-      <table className="an-hidden">
+      <div className="an-hidden"><table>
         <caption>Visits per day</caption>
         <thead><tr><th>Day</th><th>Visits</th><th>Interested</th></tr></thead>
         <tbody>{active.map(day => <tr key={day.day}><td>{day.day}</td><td>{day.all}</td><td>{day.interested}</td></tr>)}</tbody>
-      </table>
+      </table></div>
     </section>
   );
 }

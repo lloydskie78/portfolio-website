@@ -33,6 +33,15 @@ describe('groupVisits', () => {
     expect(visit.steps.map(s => s.kind)).toEqual(['resume']);
   });
 
+  it('puts the arrival first when its click was stored just before it', () => {
+    const rows = [
+      at('2026-12-25T03:00:00Z', { type: 'resume_download' }),
+      at('2026-12-25T03:00:01Z', { utmSource: 'mail', utmCampaign: 'cv' }),
+    ];
+    expect(groupVisits(rows)[0].steps.map(s => s.kind)).toEqual(['arrived', 'resume']);
+    expect(summarize(rows, '7', now).campaigns).toEqual([{ name: 'cv', count: 1 }]);
+  });
+
   it('picks the strongest status', () => {
     const status = (...types: EventRow['type'][]) => groupVisits(types.map(type => event({ type })))[0].status;
     expect(status('pageview', 'project_click', 'contact_click', 'resume_download')).toBe('resume');

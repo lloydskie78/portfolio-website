@@ -24,3 +24,6 @@ export function classifyClick(href: string, origin: string): Click | null {
   const label = known.get(normalise(url));
   return label ? { type: 'project_click', label } : null;
 }
+
+/** A middle click opens a link too, and browsers report it as auxclick. */
+export const opensLink = (type: string, button: number) => type === 'click' || button === 1;
