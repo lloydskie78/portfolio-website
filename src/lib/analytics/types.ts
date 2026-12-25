@@ -21,3 +21,6 @@ export interface EventRow {
 }
 
 export type NewEvent = Omit<EventRow, 'createdAt'>;
+
+export const SESSION_COOKIE = 'an_session';
+export const OWNER_COOKIE = 'an_owner';
